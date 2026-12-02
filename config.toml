@@ -25,6 +25,7 @@ no = "c --profile no"
 
 e = "s arm64e-apple-darwin"
 h = "s x86_64h-apple-darwin"
+n = "b --profile no -Zbuild-std=std,panic_abort --target"
 s = "b --profile src -Zbuild-std=std,panic_abort --target"
 slib = "rustc --lib --crate-type=staticlib -- -Zstaticlib-hide-internal-symbols -Zstaticlib-rename-internal-symbols"
 z = "zigbuild --profile src -Zbuild-std=std,panic_abort --target"
@@ -167,6 +168,7 @@ codegen-units = 1
 rustflags = [
   "-Zlocation-detail=none",
   "-Ztrap-unreachable=no",
+  "-Zfmt-debug=none",
   # "-Zvirtual-function-elimination",
 ]
 
@@ -176,6 +178,7 @@ rustflags = [
   "-Cprefer-dynamic",
   "-Zlocation-detail=none",
   "-Ztrap-unreachable=no",
+  "-Zfmt-debug=none",
 ]
 
 [profile.lto.package."*"]
@@ -184,6 +187,7 @@ rustflags = [
   "-Cprefer-dynamic",
   "-Zlocation-detail=none",
   "-Ztrap-unreachable=no",
+  "-Zfmt-debug=none",
 ]
 
 # NO
@@ -198,7 +202,6 @@ rustflags = [
   "-Zno-link",
   "-Zparse-crate-root-only",
   "-Ztrap-unreachable=no",
-  "-Dunused_crate_dependencies",
   "-Dunused_extern_crates",
   "-Dclippy::redundant_pub_crate",
 ]
@@ -208,7 +211,6 @@ rustflags = [
   "-Cprefer-dynamic",
   "-Zlocation-detail=none",
   "-Ztrap-unreachable=no",
-  "-Dunused_crate_dependencies",
   "-Dunused_extern_crates",
   "-Dclippy::redundant_pub_crate",
 ]
@@ -219,7 +221,6 @@ rustflags = [
   "-Cprefer-dynamic",
   "-Zlocation-detail=none",
   "-Ztrap-unreachable=no",
-  "-Dunused_crate_dependencies",
   "-Dunused_extern_crates",
   "-Dclippy::redundant_pub_crate",
 ]
@@ -233,6 +234,7 @@ rustflags = [
   "-Zforce-unstable-if-unmarked",
   "-Zlocation-detail=none",
   "-Ztrap-unreachable=no",
+  "-Zfmt-debug=none",
   # "-Zcross-crate-inline-threshold=yes",
 ]
 
@@ -242,6 +244,7 @@ rustflags = [
   "-Cprefer-dynamic",
   "-Zlocation-detail=none",
   "-Ztrap-unreachable=no",
+  "-Zfmt-debug=none",
 ]
 
 [profile.src.package."*"]
@@ -250,6 +253,7 @@ rustflags = [
   "-Cprefer-dynamic",
   "-Zlocation-detail=none",
   "-Ztrap-unreachable=no",
+  "-Zfmt-debug=none",
 ]
 
 [target.aarch64-linux-android]
@@ -485,7 +489,7 @@ rustflags = ["-Clink-arg=--sysroot=ndk/sysroot"]
 
 [target.'cfg(target_os="espidf")']
 linker = "ldproxy"
-rustflags = ["-Cdefault-linker-libraries=yes"]
+rustflags = ["-Cdefault-linker-libraries=yes", "--cfg=espidf_picolibc"]
 
 [target.'cfg(target_os="l4re")']
 linker = "l4re/bin/aarch64-l4re-gcc"
@@ -550,6 +554,7 @@ rustflags = [
   "-Zasync-panic=y",
   "--jobs-frontend=0",
   "--jobs-backend=0",
+  "-Zpack-coroutine-layout=classic",
   # "-Zllvm-tpde=try",
   # "-Zwasm-proc-macros",
   # "-Zoffload=Device",
@@ -739,6 +744,7 @@ rustflags = ["-lgcc_eh"]
 
 [term]
 color = "always"
+graphics = true
 # progress.when = "auto"
 # quiet=true
 
@@ -785,3 +791,4 @@ target-applies-to-host = true
 # build-std-features = ["optimize_for_size"]
 unstable-options = true
 prerelease = true
+term-graphics = true
