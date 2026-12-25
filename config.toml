@@ -509,6 +509,8 @@ rustflags = [
 
 [target."cfg(true)"]
 rustflags = [
+  "--jobs-frontend=0",
+  "--jobs-backend=0",
   "-Ctarget-feature=-crt-static",
   "-Csymbol-mangling-version=hashed",
   "-Coverflow-checks=no",
@@ -518,10 +520,10 @@ rustflags = [
   "-Cdebuginfo=0",
   "-Cstrip=symbols",
   "-Ccollapse-macro-debuginfo=y",
-  "-Zembed-metadata=no",
   # "-Cpanic=immediate-abort",
 
   "-Zunstable-options",
+  "-Zembed-metadata=no",
   # "-Zexport-executable-symbols",
   "-Zno-profiler-runtime",
   "-Zplt",
@@ -546,15 +548,13 @@ rustflags = [
   "-Zchecksum-hash-algorithm=blake3",
   "-Zmir-strip-debuginfo=all-locals",
   "-Zexperimental-default-bounds",
-  # "-Zassumptions-on-binders",
   "-Zcache-proc-macros",
   "-Zvalidate-mir=no",
   "-Zpanic-abort-tests",
-  "-Zmir-move-elimination=y",
-  "-Zasync-panic=y",
-  "--jobs-frontend=0",
-  "--jobs-backend=0",
-  "-Zpack-coroutine-layout=classic",
+  "-Zmir-move-elimination",
+  "-Zasync-panic=n",
+
+  # "-Zpack-coroutine-layout=captures-only",
   # "-Zllvm-tpde=try",
   # "-Zwasm-proc-macros",
   # "-Zoffload=Device",
@@ -766,7 +766,6 @@ any-build-script-metadata = true
 avoid-dev-deps = true
 binary-dep-depinfo = true
 bindeps = true
-build-dir-new-layout = true
 checksum-freshness = true
 codegen-backend = true
 embed-metadata = false
@@ -791,4 +790,5 @@ target-applies-to-host = true
 # build-std-features = ["optimize_for_size"]
 unstable-options = true
 prerelease = true
+shared-object-storage = true
 term-graphics = true
