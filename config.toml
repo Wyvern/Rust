@@ -520,10 +520,10 @@ rustflags = [
   "-Cdebuginfo=0",
   "-Cstrip=symbols",
   "-Ccollapse-macro-debuginfo=y",
+  "-Cembed-metadata=no",
   # "-Cpanic=immediate-abort",
 
   "-Zunstable-options",
-  "-Zembed-metadata=no",
   # "-Zexport-executable-symbols",
   "-Zno-profiler-runtime",
   "-Zplt",
@@ -553,6 +553,7 @@ rustflags = [
   "-Zpanic-abort-tests",
   "-Zmir-move-elimination",
   "-Zasync-panic=n",
+  "-Zunstable-target-features",
 
   # "-Zpack-coroutine-layout=captures-only",
   # "-Zllvm-tpde=try",
